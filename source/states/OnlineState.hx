@@ -252,7 +252,7 @@ class OnlineState extends MusicBeatState
 			case 'menu':
 				var items:Array<Array<Dynamic>> = [
 					['Partida rápida', function() { Online.send({t: 'queue', mode: 'normal', mods: []}); Online.go('queue', 'Buscando rival...'); }],
-					['Crear sala pública', function() Online.send({t: 'create_room', public: true})],
+					['Crear sala pública', function() { var o:Dynamic = {t: 'create_room'}; Reflect.setField(o, 'public', true); Online.send(o); }],
 					['Salas abiertas', function() { Online.send({t: 'rooms_list'}); Online.go('rooms'); }],
 					['Unirse con código', function() Online.go('code')],
 					['Amigos', function() { Online.send({t: 'friends_list'}); Online.send({t: 'friend_requests'}); Online.go('friends'); }],

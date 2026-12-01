@@ -989,7 +989,7 @@ class PlayState extends MusicBeatState
 		
 		if(startedCountdown) {
 			callOnScripts('onStartCountdown');
-			DEngineVSlice.countdownStart();
+			backend.DEngineVSlice.countdownStart();
 			return false;
 		}
 
@@ -1797,7 +1797,7 @@ class PlayState extends MusicBeatState
 
 				callOnLuas('onSpawnNote', [notes.members.indexOf(dunceNote), dunceNote.noteData, dunceNote.noteType, dunceNote.isSustainNote, dunceNote.strumTime]);
 				callOnHScript('onSpawnNote', [dunceNote]);
-				DEngineVSlice.noteIncoming(dunceNote);
+				backend.DEngineVSlice.noteIncoming(dunceNote);
 
 				var index:Int = unspawnNotes.indexOf(dunceNote);
 				unspawnNotes.splice(index, 1);
@@ -2072,7 +2072,7 @@ class PlayState extends MusicBeatState
 	}
 
 	public function triggerEvent(eventName:String, value1:String, value2:String, strumTime:Float) {
-		DEngineVSlice.songEvent(eventName, value1, value2, strumTime);
+		backend.DEngineVSlice.songEvent(eventName, value1, value2, strumTime);
 		var flValue1:Null<Float> = Std.parseFloat(value1);
 		var flValue2:Null<Float> = Std.parseFloat(value2);
 		if(Math.isNaN(flValue1)) flValue1 = null;
@@ -2395,7 +2395,7 @@ class PlayState extends MusicBeatState
 	public var transitioning = false;
 	public function endSong()
 	{
-		DEngineVSlice.songEnd();
+		backend.DEngineVSlice.songEnd();
 		#if mobile
 		mobileControls.instance.visible =
 		#if !android
@@ -2927,14 +2927,14 @@ class PlayState extends MusicBeatState
 		});
 
 		noteMissCommon(daNote.noteData, daNote);
-		DEngineVSlice.noteMiss(daNote);
+		backend.DEngineVSlice.noteMiss(daNote);
 		var result:Dynamic = callOnLuas('noteMiss', [notes.members.indexOf(daNote), daNote.noteData, daNote.noteType, daNote.isSustainNote]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('noteMiss', [daNote]);
 	}
 
 	function noteMissPress(direction:Int = 1):Void //You pressed a key when there was no notes to press for this key
 	{
-		DEngineVSlice.ghostMiss(direction);
+		backend.DEngineVSlice.ghostMiss(direction);
 		if(ClientPrefs.data.ghostTapping) return; //fuck it
 
 		noteMissCommon(direction);
@@ -3025,7 +3025,7 @@ class PlayState extends MusicBeatState
 
 	function opponentNoteHit(note:Note):Void
 	{
-		DEngineVSlice.noteHit(note, false);
+		backend.DEngineVSlice.noteHit(note, false);
 		var result:Dynamic = callOnLuas('opponentNoteHitPre', [notes.members.indexOf(note), Math.abs(note.noteData), note.noteType, note.isSustainNote]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('opponentNoteHitPre', [note]);
 
@@ -3068,7 +3068,7 @@ class PlayState extends MusicBeatState
 	{
 		if(note.wasGoodHit) return;
 		if(cpuControlled && note.ignoreNote) return;
-		DEngineVSlice.noteHit(note, true);
+		backend.DEngineVSlice.noteHit(note, true);
 
 		var isSus:Bool = note.isSustainNote; //GET OUT OF MY HEAD, GET OUT OF MY HEAD, GET OUT OF MY HEAD
 		var leData:Int = Math.round(Math.abs(note.noteData));
@@ -3477,7 +3477,7 @@ class PlayState extends MusicBeatState
 						var len:Int = e.message.indexOf('\n') + 1;
 						if(len <= 0) len = e.message.length;
 						var _em:String = 'ERROR (${callValue.calledFunction}) - ' + e.message.substr(0, len);
-						if(!DEngineLog.scriptError(script.origin, _em)) addTextToDebug(_em, FlxColor.RED);
+						if(!backend.DEngineLog.scriptError(script.origin, _em)) addTextToDebug(_em, FlxColor.RED);
 					}
 				}
 				else

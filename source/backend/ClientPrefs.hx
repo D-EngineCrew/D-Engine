@@ -24,6 +24,8 @@ import states.TitleState;
 	public var vsliceHitbox:String = "Four Lanes"; // Four Lanes | Double Thumb Square | Double Thumb DPad | Arrows
 	public var freeplayStyle:String = "Psych"; // D-Engine: Psych | V-Slice
 	public var strumLayout:String = "Auto"; // D-Engine: Auto | Psych | V-Slice
+	public var lowEnd:Bool = false; // D-Engine: modo gama baja
+	public var ultraOptimize:Bool = false; // D-Engine: optimizacion ultra (GC controlado)
 	public var popUpRating:Bool = true;
 	public var vsync:Bool = false;
 	public var gameOverVibration:Bool = false;
@@ -297,6 +299,19 @@ class ClientPrefs {
 		TitleState.volumeUpKeys = keyBinds.get('volume_up').copy();
 		toggleVolumeKeys(true);
 	}
+	/** D-Engine: modo gama baja. Baja la carga de GPU/RAM para evitar cuadros negros y tirones. */
+	public static function applyLowEnd(on:Bool):Void
+	{
+		data.lowEnd = on;
+		if (!on) return;
+		data.lowQuality = true;
+		data.antialiasing = false;
+		data.shaders = false;
+		data.cacheOnGPU = false; // la textura queda en RAM: no se pone negra si Android pierde el contexto GL
+		data.ultraOptimize = true;
+		data.splashAlpha = 0;
+	}
+
 	public static function toggleVolumeKeys(?turnOn:Bool = true)
 	{
 		final emptyArray = [];

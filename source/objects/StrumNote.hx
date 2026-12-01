@@ -109,7 +109,7 @@ class StrumNote extends FlxSprite
 			animation.addByPrefix('red', 'arrowRIGHT');
 
 			antialiasing = ClientPrefs.data.antialiasing;
-			setGraphicSize(Std.int(width * 0.7));
+			setGraphicSize(Std.int(width * backend.DEngineLayout.noteMul()));
 
 			switch (Math.abs(noteData) % 4)
 			{

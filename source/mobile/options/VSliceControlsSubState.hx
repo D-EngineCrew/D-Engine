@@ -35,6 +35,17 @@ class VSliceControlsSubState extends BaseOptionsMenu
 			'freeplayStyle', 'string', ["Psych", "V-Slice"]);
 		addOption(option);
 
+		option = new Option('Low-End Mode',
+			'D-Engine: for weak phones. Turns on low quality, no antialiasing, no shaders and keeps textures in RAM (avoids black squares).\nTurning it on also enables Ultra Optimization.',
+			'lowEnd', 'bool');
+		option.onChange = () -> ClientPrefs.applyLowEnd(curOption.getValue() == true);
+		addOption(option);
+
+		option = new Option('Ultra Optimization',
+			'D-Engine: pauses the garbage collector during songs (a light cleanup every 20 s) to avoid stutters.\nIf the game closes in long songs, turn it off.',
+			'ultraOptimize', 'bool');
+		addOption(option);
+
 		option = new Option('Script Errors',
 			'Hide = errors from converted/V-Slice scripts go to saves/logs/script_errors.log (no red text).\nShow = show them on screen.',
 			'scriptErrors', 'string', ["Hide", "Show"]);

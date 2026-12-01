@@ -68,6 +68,17 @@ class MobileOptionsSubState extends BaseOptionsMenu
 			'strumLayout', 'string', ["Auto", "Psych", "V-Slice"]);
 		addOption(option);
 
+		option = new Option('Low-End Mode',
+			'D-Engine: for weak phones. Turns on low quality, no antialiasing, no shaders and keeps textures in RAM (avoids black squares).\nTurning it on also enables Ultra Optimization.',
+			'lowEnd', 'bool');
+		option.onChange = () -> ClientPrefs.applyLowEnd(curOption.getValue() == true);
+		addOption(option);
+
+		option = new Option('Ultra Optimization',
+			'D-Engine: pauses the garbage collector during songs (a light cleanup every 20 s) to avoid stutters.\nIf the game closes in long songs, turn it off.',
+			'ultraOptimize', 'bool');
+		addOption(option);
+
 		option = new Option('Freeplay Style', 'Psych = classic list.\nV-Slice = side panel and diagonal capsule list.', 'freeplayStyle', 'string', ["Psych", "V-Slice"]);
 		addOption(option);
 

@@ -409,6 +409,9 @@ class Online
 		}
 	}
 
+	/** Juegas de oponente en una partida: la vista se espeja (Dad a la izquierda, tus flechas a la izquierda). */
+	public static inline function isMirror():Bool return inSong && FlxG.save.data.onlineOpponent == true;
+
 	public static function specText():String
 	{
 		var lines:Array<String> = [specTitle, specSong != '' ? 'Canción: ' + specSong : 'Eligiendo canción...'];
@@ -719,7 +722,12 @@ class Online
 		PlayState.storyWeek = WeekData.weeksList.indexOf(weekName);
 		Difficulty.loadFromWeek(week);
 		DEngineDifficulty.extend(song);
-		return Difficulty.list.copy();
+		// solo dificultades que tengan chart (mods como Feat Bad Bunny solo traen -hard)
+		var path:String = Paths.formatToSongPath(song);
+		var out:Array<String> = [];
+		for (i in 0...Difficulty.list.length)
+			if (Paths.fileExists('data/' + path + '/' + path + Difficulty.getFilePath(i) + '.json', TEXT)) out.push(Difficulty.list[i]);
+		return out.length > 0 ? out : Difficulty.list.copy();
 	}
 
 	static function prepare(d:Dynamic):Bool

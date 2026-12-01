@@ -394,8 +394,9 @@ class PlayState extends MusicBeatState
 		if(girlfriendCameraOffset == null)
 			girlfriendCameraOffset = [0, 0];
 
-		boyfriendGroup = new FlxSpriteGroup(BF_X, BF_Y);
-		dadGroup = new FlxSpriteGroup(DAD_X, DAD_Y);
+		var mir:Bool = Online.isMirror(); // D-Engine: oponente online = vista espejada
+		boyfriendGroup = new FlxSpriteGroup(mir ? DAD_X : BF_X, mir ? DAD_Y : BF_Y);
+		dadGroup = new FlxSpriteGroup(mir ? BF_X : DAD_X, mir ? BF_Y : DAD_Y);
 		gfGroup = new FlxSpriteGroup(GF_X, GF_Y);
 
 		switch (curStage)
@@ -474,7 +475,8 @@ class PlayState extends MusicBeatState
 		boyfriend = new Character(0, 0, SONG.player1, true);
 		startCharacterPos(boyfriend);
 		boyfriendGroup.add(boyfriend);
-		DEngineStage.placeFeet(boyfriend, dad, gf); // D-Engine: posiciones V-Slice exactas (pies)
+		if (mir) { boyfriend.flipX = !boyfriend.flipX; dad.flipX = !dad.flipX; }
+		DEngineStage.placeFeet(mir ? dad : boyfriend, mir ? boyfriend : dad, gf); // D-Engine: posiciones V-Slice exactas (pies)
 		startCharacterScripts(boyfriend.curCharacter);
 
 		var camPos:FlxPoint = FlxPoint.get(girlfriendCameraOffset[0], girlfriendCameraOffset[1]);
@@ -532,6 +534,9 @@ class PlayState extends MusicBeatState
 		splash.alpha = 0.000001; //cant make it invisible or it won't allow precaching
 
 		DEngineLayout.pushArrows(); // D-Engine: layout V-Slice movil (1 fila abajo, downscroll)
+		#if cpp
+		if (ClientPrefs.data.ultraOptimize) { cpp.vm.Gc.run(true); cpp.vm.Gc.enable(false); } // D-Engine: sin pausas del GC durante la cancion
+		#end
 		opponentStrums = new FlxTypedGroup<StrumNote>();
 		playerStrums = new FlxTypedGroup<StrumNote>();
 
@@ -1317,10 +1322,11 @@ class PlayState extends MusicBeatState
 		{
 			if (songData.needsVoices)
 			{
-				var playerVocals = Paths.voices(songData.song, Song.playerVocal != '' ? Song.playerVocal : ((boyfriend.vocalsFile == null || boyfriend.vocalsFile.length < 1) ? 'Player' : boyfriend.vocalsFile));
+				var mirV:Bool = Online.isMirror(); // D-Engine: tu voz (se silencia al fallar) es la del Dad
+				var playerVocals = mirV ? Paths.voices(songData.song, Song.opponentVocal != '' ? Song.opponentVocal : ((boyfriend.vocalsFile == null || boyfriend.vocalsFile.length < 1) ? 'Opponent' : boyfriend.vocalsFile)) : Paths.voices(songData.song, Song.playerVocal != '' ? Song.playerVocal : ((boyfriend.vocalsFile == null || boyfriend.vocalsFile.length < 1) ? 'Player' : boyfriend.vocalsFile));
 				vocals.loadEmbedded(playerVocals != null ? playerVocals : Paths.voices(songData.song));
 				
-				var oppVocals = Paths.voices(songData.song, Song.opponentVocal != '' ? Song.opponentVocal : ((dad.vocalsFile == null || dad.vocalsFile.length < 1) ? 'Opponent' : dad.vocalsFile));
+				var oppVocals = mirV ? Paths.voices(songData.song, Song.playerVocal != '' ? Song.playerVocal : ((dad.vocalsFile == null || dad.vocalsFile.length < 1) ? 'Player' : dad.vocalsFile)) : Paths.voices(songData.song, Song.opponentVocal != '' ? Song.opponentVocal : ((dad.vocalsFile == null || dad.vocalsFile.length < 1) ? 'Opponent' : dad.vocalsFile));
 				if(oppVocals != null) opponentVocals.loadEmbedded(oppVocals);
 			}
 		}
@@ -1571,6 +1577,7 @@ class PlayState extends MusicBeatState
 			strumLineNotes.add(babyArrow);
 			babyArrow.postAddedToGroup();
 			DEngineLayout.arrowsPlace(babyArrow, i, player); // D-Engine
+			if (Online.isMirror() && !DEngineLayout.arrowsMode() && !ClientPrefs.data.middleScroll) babyArrow.x += (player == 1 ? -FlxG.width / 2 : FlxG.width / 2); // D-Engine: tus flechas a la izquierda
 		}
 	}
 
@@ -1692,6 +1699,9 @@ class PlayState extends MusicBeatState
 
 		super.update(elapsed);
 		if (Online.inSong) updateOnlineHud(elapsed); // D-Engine
+		#if cpp
+		if (ClientPrefs.data.ultraOptimize && (dGcTimer += elapsed) > 20) { dGcTimer = 0; cpp.vm.Gc.enable(true); cpp.vm.Gc.run(false); cpp.vm.Gc.enable(false); }
+		#end
 
 		setOnScripts('curDecStep', curDecStep);
 		setOnScripts('curDecBeat', curDecBeat);
@@ -3169,8 +3179,13 @@ class PlayState extends MusicBeatState
 		grpNoteSplashes.add(splash);
 	}
 
+	var dGcTimer:Float = 0;
+
 	override function destroy() {
 		DEngineLayout.popArrows(); // D-Engine: restaura downscroll/opponentStrums
+		#if cpp
+		cpp.vm.Gc.enable(true); cpp.vm.Gc.run(true);
+		#end
 		#if LUA_ALLOWED
 		for (lua in luaArray)
 		{

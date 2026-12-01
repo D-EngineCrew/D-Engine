@@ -82,7 +82,7 @@ class Hitbox extends MobileInputManager implements IMobileControls
 				}
 				else if (sch == 'Double Thumb DPad')
 				{
-					var hs:Int = 150; var rad:Float = 115; var cx:Float = W - 300; var cy:Float = H - 300;
+					var hs:Int = 210; var rad:Float = 160; var cx:Float = W - rad - hs - 40; var cy:Float = H - rad - hs - 40;
 					add(buttonLeft = createHint(cx + Math.cos(Math.PI) * rad, cy + Math.sin(Math.PI) * rad, hs, hs, 0xFFC24B99));
 					add(buttonDown = createHint(cx + Math.cos(Math.PI / 2) * rad, cy + Math.sin(Math.PI / 2) * rad, hs, hs, 0xFF00FFFF));
 					add(buttonUp = createHint(cx + Math.cos(Math.PI * 1.5) * rad, cy + Math.sin(Math.PI * 1.5) * rad, hs, hs, 0xFF12FA05));
@@ -93,7 +93,7 @@ class Hitbox extends MobileInputManager implements IMobileControls
 					// Columnas de altura COMPLETA de la pantalla, pegadas entre si; las de los extremos llegan
 					// hasta el borde de la pantalla. Cada columna esta centrada en su flecha (DEngineLayout).
 					var pitch:Float = backend.DEngineLayout.arrowsPitch();
-					var c0:Float = backend.DEngineLayout.arrowsX0() + 56;           // centro de la 1a flecha
+					var c0:Float = backend.DEngineLayout.arrowsX0() + backend.DEngineLayout.arrowsHalf();           // centro de la 1a flecha
 					var b1:Float = c0 + pitch * 0.5; var b2:Float = c0 + pitch * 1.5; var b3:Float = c0 + pitch * 2.5;
 					add(buttonLeft = createHint(0, 0, Std.int(b1), Std.int(H), 0xFFC24B99));
 					add(buttonDown = createHint(b1, 0, Std.int(b2 - b1), Std.int(H), 0xFF00FFFF));

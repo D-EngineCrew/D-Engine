@@ -170,13 +170,23 @@ class DEngineLayout
 	/** Separacion entre flechas (V-Slice: NOTE_SPACING * 1.575 * 1.097 ~ 193 px en 1280). */
 	public static inline function arrowsPitch():Float return FlxG.width * 0.151;
 
-	public static inline function arrowsX0():Float return (FlxG.width - (3 * arrowsPitch() + 112)) / 2;
+	/** Tamano de las flechas en el layout V-Slice movil (0.7 = Psych normal). */
+	public static inline function arrowsMul():Float return arrowsMode() ? 0.85 : 0.7;
 
-	public static inline function arrowsY():Float return (FlxG.height - 112) * 0.95 - 24;
+	/** Multiplicador real de Note/StrumNote: solo cambia mientras hay una cancion con flechas V-Slice. */
+	public static function noteMul():Float return (savedDown != null && arrowsMode()) ? 0.85 : 0.7;
+
+	/** Mitad del ancho de una flecha (para centrar el hitbox sobre ella). */
+	public static inline function arrowsHalf():Float return 80 * arrowsMul();
+
+	public static inline function arrowsX0():Float return (FlxG.width - (3 * arrowsPitch() + 160 * arrowsMul())) / 2;
+
+	public static inline function arrowsY():Float return (FlxG.height - 160 * arrowsMul()) * 0.95 - 24;
 
 	public static function pushArrows():Void
 	{
 		if (!arrowsMode() || savedDown != null) return;
+		objects.Note.swagWidth = 160 * 0.85;
 		savedDown = ClientPrefs.data.downScroll;
 		savedOpp = ClientPrefs.data.opponentStrums;
 		ClientPrefs.data.downScroll = true;
@@ -186,6 +196,7 @@ class DEngineLayout
 	public static function popArrows():Void
 	{
 		if (savedDown == null) return;
+		objects.Note.swagWidth = 160 * 0.7;
 		ClientPrefs.data.downScroll = savedDown;
 		ClientPrefs.data.opponentStrums = savedOpp;
 		savedDown = null; savedOpp = null;

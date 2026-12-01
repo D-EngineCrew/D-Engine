@@ -420,7 +420,7 @@ class PlayState extends MusicBeatState
 		add(dadGroup);
 		add(boyfriendGroup);
 		DEngineStage.addProps(this, true); // D-Engine: props V-Slice (frente)
-		currentStage = DEngineVSlice.stageShim();
+		currentStage = backend.DEngineVSlice.stageShim();
 
 		#if (LUA_ALLOWED || HSCRIPT_ALLOWED)
 		luaDebugGroup = new FlxTypedGroup<psychlua.DebugLuaText>();
@@ -2585,7 +2585,7 @@ class PlayState extends MusicBeatState
 		note.ratingMod = daRating.ratingMod;
 		if(!note.ratingDisabled) daRating.hits++;
 		note.rating = daRating.name;
-		score = DEngineVSlice.score(noteDiff / playbackRate, daRating.score); // V-Slice: PBOT1
+		score = backend.DEngineVSlice.score(noteDiff / playbackRate, daRating.score); // V-Slice: PBOT1
 
 		if(daRating.noteSplash && !note.noteSplashData.disabled)
 			spawnNoteSplashOnNote(note);
@@ -2996,8 +2996,8 @@ class PlayState extends MusicBeatState
 		var lastCombo:Int = combo;
 		combo = 0;
 
-		health -= DEngineVSlice.missHealth(subtract * healthLoss);
-		if(!practiceMode) songScore -= DEngineVSlice.missScore(10);
+		health -= backend.DEngineVSlice.missHealth(subtract * healthLoss);
+		if(!practiceMode) songScore -= backend.DEngineVSlice.missScore(10);
 		if(!endingSong) songMisses++;
 		totalPlayed++;
 		RecalculateRating(true);
@@ -3141,7 +3141,7 @@ class PlayState extends MusicBeatState
 		}
 		var gainHealth:Bool = true; // prevent health gain, *if* sustains are treated as a singular note
 		if (guitarHeroSustains && note.isSustainNote) gainHealth = false;
-		if (gainHealth) health += DEngineVSlice.hitHealth(note, note.hitHealth * healthGain);
+		if (gainHealth) health += backend.DEngineVSlice.hitHealth(note, note.hitHealth * healthGain);
 
 		var result:Dynamic = callOnLuas('goodNoteHit', [notes.members.indexOf(note), leData, leType, isSus]);
 		if(result != LuaUtils.Function_Stop && result != LuaUtils.Function_StopHScript && result != LuaUtils.Function_StopAll) callOnHScript('goodNoteHit', [note]);

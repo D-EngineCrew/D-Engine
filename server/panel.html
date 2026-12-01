@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D-Engine Online</title>
+<style>body{margin:0;padding:24px;background:#1b1235;color:#fff;font:16px system-ui,sans-serif;max-width:640px;margin:auto}h1{color:#ffc838}table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid #4a3a7a}</style>
+<h1>D-Engine Online</h1><p id="s">Cargando…</p><p id="n"></p>
+<p>En el juego: menú <b>ONLINE</b>, y en “Servidor” escribe <code id="u"></code></p>
+<h2>Ranking</h2><table><thead><tr><th>#</th><th>Jugador</th><th>Puntos</th><th>V / D</th></tr></thead><tbody id="r"></tbody></table>
+<script>
+const $=i=>document.getElementById(i);$('u').textContent=location.origin;
+async function load(){try{
+const o=await(await fetch('/online')).json(),l=await(await fetch('/leaderboard')).json();
+$('s').textContent='Servidor activo. Jugadores conectados: '+o.online+(o.maintenance?' (en mantenimiento)':'');
+$('n').textContent=o.announce||(o.news&&o.news.text)||'';
+$('r').replaceChildren(...l.top.slice(0,20).map((p,i)=>{const t=document.createElement('tr');for(const v of[i+1,p.name,p.rating,p.w+' / '+p.l]){const c=document.createElement('td');c.textContent=v;t.append(c)}return t}));
+}catch(e){$('s').textContent='No se pudo contactar al servidor. Reintentando…'}}
+load();setInterval(load,10000);
+</script></html>

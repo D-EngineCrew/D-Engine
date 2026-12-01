@@ -1,0 +1,11 @@
+{
+  "image": "cocoro",
+  "scale": 0.5,
+  "position": [
+    0,
+    40
+  ],
+  "idle_anim": "idle0",
+  "confirm_anim": "idle0",
+  "flipX": false
+}

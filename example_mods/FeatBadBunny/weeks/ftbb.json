@@ -1,0 +1,49 @@
+{
+  "songs": [
+    [
+      "celoso",
+      "cocoro",
+      [
+        156,
+        46,
+        38
+      ]
+    ],
+    [
+      "palmas",
+      "cocoro",
+      [
+        156,
+        46,
+        38
+      ]
+    ],
+    [
+      "amarre",
+      "cocoro",
+      [
+        156,
+        46,
+        38
+      ]
+    ]
+  ],
+  "weekCharacters": [
+    "cocoro",
+    "",
+    ""
+  ],
+  "weekBackground": "Back",
+  "weekBefore": "tutorial",
+  "storyName": "feat. Bad Bunny",
+  "weekName": "Bad Bunny",
+  "freeplayColor": [
+    156,
+    46,
+    38
+  ],
+  "startUnlocked": true,
+  "hideStoryMode": false,
+  "hideFreeplay": false,
+  "difficulties": "Hard"
+}

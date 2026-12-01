@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="dolphin-fg.png">
+	<SubTexture name="Jump0001" x="0" y="0" width="293" height="532" frameX="-25" frameY="-220" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0000" x="295" y="0" width="319" height="531" frameX="0" frameY="-257" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0011" x="616" y="0" width="316" height="531" frameX="-521" frameY="-161" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0002" x="934" y="0" width="303" height="522" frameX="-122" frameY="-58" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0012" x="1239" y="0" width="321" height="505" frameX="-515" frameY="-210" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0003" x="1562" y="0" width="329" height="493" frameX="-190" frameY="-3" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0010" x="1893" y="0" width="359" height="487" frameX="-457" frameY="-123" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0004" x="2254" y="0" width="395" height="435" frameX="-192" frameY="0" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0013" x="2651" y="0" width="449" height="383" frameX="-435" frameY="-324" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0005" x="3102" y="0" width="469" height="366" frameX="-185" frameY="-6" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0009" x="3573" y="0" width="462" height="361" frameX="-316" frameY="-72" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0006" x="0" y="534" width="517" height="340" frameX="-178" frameY="-16" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0007" x="519" y="534" width="531" height="320" frameX="-204" frameY="-19" frameWidth="884" frameHeight="788"/>
+	<SubTexture name="Jump0008" x="1052" y="534" width="525" height="295" frameX="-232" frameY="-29" frameWidth="884" frameHeight="788"/>
+</TextureAtlas>

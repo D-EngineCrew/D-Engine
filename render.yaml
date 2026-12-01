@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: dengine-online
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: OWNER_NAME
+        value: D-EngineCrew

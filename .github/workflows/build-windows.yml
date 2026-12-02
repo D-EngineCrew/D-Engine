@@ -1,0 +1,29 @@
+name: Build Windows (PC)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - uses: krdlab/setup-haxe@v1
+        with: { haxe-version: 4.3.6 }
+      - name: Dependencias Haxe
+        run: |
+          haxelib setup ~/haxelib
+          haxelib install hmm
+          haxelib run hmm install
+      - name: Compilar Windows
+        run: haxelib run lime build windows -final
+      - uses: actions/upload-artifact@v7
+        with:
+          name: D-Engine-Windows
+          path: export/release/windows/bin/**

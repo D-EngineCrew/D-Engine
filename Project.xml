@@ -89,6 +89,7 @@
 
 	<!-- _______________________________ Libraries ______________________________ -->
 
+	<config:android permission="android.permission.RECORD_AUDIO" />
 	<haxelib name="flixel" />
 	<haxelib name="flixel-ui" />
 	<haxelib name="flixel-addons" />
